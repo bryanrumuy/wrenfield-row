@@ -1,0 +1,804 @@
+/*
+ * Wrenfield Row: layout and component styles.
+ * Colours, fonts and sizes come from theme.json presets.
+ */
+
+:root {
+	--wr-ink: var(--wp--preset--color--ink);
+	--wr-paper: var(--wp--preset--color--white);
+	--wr-muted: var(--wp--preset--color--muted);
+	--wr-line: var(--wp--preset--color--line);
+	--wr-door: var(--wp--preset--color--door);
+	--wr-sky: var(--wp--preset--color--sky);
+	--wr-ivy: var(--wp--preset--color--ivy);
+	--wr-section-space: clamp(4rem, 8vw, 7rem);
+	--wr-header-height: 4.25rem;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+body {
+	font-stretch: 100%;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+:where(.wr-main) [id] {
+	scroll-margin-top: calc(var(--wr-header-height) + 1rem);
+}
+
+h1,
+h2,
+h3,
+.wr-wordmark,
+.wr-footer__name,
+.wr-form__done-title {
+	font-stretch: 125%;
+}
+
+:focus-visible {
+	outline: 2px solid var(--wr-door);
+	outline-offset: 3px;
+}
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* The block-flow gap is not wanted between header, sections and footer. */
+.wp-site-blocks > *,
+.wr-main > * {
+	margin-block: 0;
+}
+
+/* ---------- Header ---------- */
+
+.wr-header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: var(--wr-paper);
+	border-bottom: 1px solid var(--wr-line);
+}
+
+.admin-bar .wr-header {
+	top: var(--wp-admin--admin-bar--height, 0px);
+}
+
+.wr-header__inner {
+	min-height: var(--wr-header-height);
+	gap: 2rem;
+}
+
+.wr-wordmark {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.wr-wordmark a {
+	text-decoration: none;
+}
+
+.wr-nav {
+	display: flex;
+	align-items: center;
+	gap: clamp(1rem, 2.4vw, 2.25rem);
+	font-size: 0.9375rem;
+}
+
+.wr-nav a {
+	text-decoration: none;
+	color: var(--wr-ink);
+}
+
+.wr-nav a:hover {
+	color: var(--wr-door);
+}
+
+.wr-nav__tel {
+	padding-left: clamp(1rem, 2.4vw, 2.25rem);
+	border-left: 1px solid var(--wr-line);
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 781px) {
+	.wr-nav a:not(.wr-nav__tel) {
+		display: none;
+	}
+
+	.wr-nav__tel {
+		padding-left: 0;
+		border-left: 0;
+	}
+}
+
+/* ---------- Drawings ---------- */
+
+.wr-drawing img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.wr-drawing figcaption {
+	margin-top: 1rem;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wr-muted);
+	text-align: left;
+}
+
+/* ---------- Hero ---------- */
+
+.wr-hero {
+	padding-top: clamp(3rem, 8vw, 7rem);
+	padding-bottom: var(--wr-section-space);
+}
+
+.wr-hero__top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	column-gap: clamp(2rem, 6vw, 6rem);
+	align-items: end;
+}
+
+.wr-hero__title {
+	grid-column: 1 / -1;
+	max-width: 13ch;
+	margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+	line-height: 0.9;
+	letter-spacing: -0.03em;
+}
+
+.wr-hero__lead {
+	grid-column: 1;
+	max-width: 34ch;
+	margin: 0;
+	line-height: 1.4;
+}
+
+.wr-hero__price {
+	grid-column: 2;
+	margin: 0;
+	justify-self: end;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.wr-hero__price a {
+	display: block;
+	margin-top: 0.25rem;
+}
+
+.wr-hero__elevation {
+	margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+@media (max-width: 781px) {
+	.wr-hero__top {
+		grid-template-columns: 1fr;
+		row-gap: 1.5rem;
+	}
+
+	.wr-hero__price {
+		grid-column: 1;
+		justify-self: start;
+		text-align: left;
+	}
+
+	/* Keep the elevation legible on phones: let it bleed and scroll sideways. */
+	.wr-hero__elevation {
+		overflow-x: auto;
+		margin-right: calc(-1 * var(--wp--style--root--padding-right));
+		padding-right: var(--wp--style--root--padding-right);
+	}
+
+	.wr-hero .wr-hero__elevation img {
+		width: 640px;
+		max-width: none;
+	}
+}
+
+/* ---------- Intro ---------- */
+
+.wr-intro {
+	padding-top: var(--wr-section-space);
+	padding-bottom: var(--wr-section-space);
+}
+
+.wr-intro__cols {
+	gap: clamp(2rem, 6vw, 6rem);
+}
+
+.wr-intro__lead {
+	margin: 0;
+	font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+}
+
+.wr-intro p:not(.wr-intro__lead) {
+	max-width: 46ch;
+	margin-block: 0 1rem;
+}
+
+/* ---------- Shared section frame ---------- */
+
+.wr-section {
+	padding-top: var(--wr-section-space);
+	padding-bottom: var(--wr-section-space);
+}
+
+.wr-section:not(.has-background) {
+	border-top: 1px solid var(--wr-line);
+}
+
+.has-background + .wr-section {
+	border-top: 0;
+}
+
+/* Shortcode output has no align control; give the schedule the wide measure. */
+.wr-homes > .wr-schedule {
+	max-width: var(--wp--style--global--wide-size);
+}
+
+.wr-section__head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	column-gap: clamp(2rem, 6vw, 6rem);
+	align-items: end;
+	margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.wr-section__head h2 {
+	margin: 0;
+}
+
+.wr-section__head p {
+	max-width: 44ch;
+	margin: 0;
+	color: var(--wr-muted);
+}
+
+@media (max-width: 781px) {
+	.wr-section__head {
+		grid-template-columns: 1fr;
+		row-gap: 1rem;
+	}
+}
+
+.wr-small-print {
+	margin-top: 2rem;
+	color: var(--wr-muted);
+}
+
+/* ---------- Schedule of homes ---------- */
+
+.wr-schedule__summary {
+	margin: 0 0 1rem;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wr-muted);
+}
+
+.wr-schedule__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.wr-schedule__table th {
+	padding: 0 1rem 0.75rem 0;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+	color: var(--wr-muted);
+	text-align: left;
+	border-bottom: 1px solid var(--wr-ink);
+}
+
+.wr-schedule__table td {
+	padding: 1.1rem 1rem 1.1rem 0;
+	border-bottom: 1px solid var(--wr-line);
+	vertical-align: baseline;
+}
+
+.wr-schedule__table th:last-child,
+.wr-schedule__table td:last-child {
+	padding-right: 0;
+	text-align: right;
+}
+
+.wr-schedule__no {
+	width: 4.5rem;
+	font-size: 2.25rem;
+	font-stretch: 62%;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.wr-schedule__row:hover td {
+	background: #f5f5f5;
+}
+
+.wr-schedule__status {
+	font-weight: 500;
+}
+
+.is-available .wr-schedule__status {
+	color: var(--wr-ivy);
+}
+
+.is-reserved .wr-schedule__status {
+	color: var(--wr-door);
+}
+
+.is-sold td {
+	color: var(--wr-muted);
+}
+
+.wr-schedule__struck {
+	text-decoration: line-through;
+	text-decoration-thickness: 1px;
+}
+
+@media (max-width: 781px) {
+	/* Each home becomes a three-row card: price and status, type and bedrooms, area and garden. */
+	.wr-schedule__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+	}
+
+	.wr-schedule__table,
+	.wr-schedule__table tbody {
+		display: block;
+	}
+
+	.wr-schedule__row {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1.35fr) minmax(0, 1fr);
+		gap: 0.75rem 1rem;
+		padding: 1.25rem 0;
+		border-bottom: 1px solid var(--wr-line);
+	}
+
+	.wr-schedule__table td,
+	.wr-schedule__table td:last-child {
+		display: block;
+		padding: 0;
+		border: 0;
+		text-align: left;
+	}
+
+	.wr-schedule__table td::before {
+		content: attr(data-label);
+		display: block;
+		color: var(--wr-muted);
+		font-size: var(--wp--preset--font-size--small);
+	}
+
+	.wr-schedule__table td.wr-schedule__no {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		width: auto;
+		font-size: 2.5rem;
+	}
+
+	.wr-schedule__table td.wr-schedule__price {
+		grid-column: 2;
+		grid-row: 1;
+		font-size: 1.25rem;
+	}
+
+	.wr-schedule__table td.wr-schedule__status {
+		grid-column: 3;
+		grid-row: 1;
+		align-self: end;
+	}
+
+	.wr-schedule__table td.wr-schedule__no::before,
+	.wr-schedule__table td.wr-schedule__price::before,
+	.wr-schedule__table td.wr-schedule__status::before {
+		content: none;
+	}
+
+	.wr-schedule__row td:nth-child(2) { grid-area: 2 / 2; }
+	.wr-schedule__row td:nth-child(3) { grid-area: 2 / 3; }
+	.wr-schedule__row td:nth-child(4) { grid-area: 3 / 2; }
+	.wr-schedule__row td:nth-child(5) { grid-area: 3 / 3; }
+
+	.wr-schedule__row:hover td {
+		background: none;
+	}
+}
+
+/* ---------- Floor plans ---------- */
+
+.wr-plan {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+	column-gap: clamp(2rem, 5vw, 5rem);
+	padding-top: 2rem;
+	border-top: 1px solid var(--wr-line);
+}
+
+.wr-plan + .wr-plan {
+	margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.wr-plan__text h3 {
+	margin: 0 0 0.75rem;
+	font-size: 1.5rem;
+}
+
+.wr-plan__text p {
+	margin: 0;
+	max-width: 30ch;
+	color: var(--wr-muted);
+}
+
+.wr-plan .wr-drawing {
+	margin: 0;
+}
+
+@media (max-width: 781px) {
+	.wr-plan {
+		grid-template-columns: 1fr;
+		row-gap: 1.5rem;
+	}
+
+	.wr-plan .wr-drawing {
+		overflow-x: auto;
+		margin-right: calc(-1 * var(--wp--style--root--padding-right));
+	}
+
+	.wr-plan .wr-drawing img {
+		width: 760px;
+		max-width: none;
+	}
+}
+
+/* ---------- Specification ---------- */
+
+.wr-spec__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	column-gap: clamp(2rem, 6vw, 6rem);
+	align-items: start;
+}
+
+.wr-spec__grid h2 {
+	margin: 0;
+	max-width: 9ch;
+}
+
+.wr-spec__list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: clamp(1.5rem, 4vw, 3.5rem);
+	margin: 0;
+}
+
+.wr-spec__list > div {
+	padding: 1.25rem 0;
+	border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.wr-spec__list dt {
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+}
+
+.wr-spec__list dd {
+	margin: 0;
+	color: rgb(255 255 255 / 0.72);
+}
+
+@media (max-width: 781px) {
+	.wr-spec__grid,
+	.wr-spec__list {
+		grid-template-columns: 1fr;
+	}
+
+	.wr-spec__grid h2 {
+		margin-bottom: 1.5rem;
+	}
+}
+
+/* ---------- The street ---------- */
+
+.wr-place__cols {
+	gap: clamp(2rem, 6vw, 6rem);
+}
+
+.wr-place h2 {
+	margin-top: 0;
+}
+
+.wr-place p:not(.has-lead-font-size) {
+	color: var(--wr-muted);
+}
+
+.wr-times {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.wr-times th,
+.wr-times td {
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--wr-line);
+	text-align: left;
+	font-weight: 400;
+}
+
+.wr-times tr:first-child th,
+.wr-times tr:first-child td {
+	border-top: 1px solid var(--wr-ink);
+}
+
+.wr-times td {
+	text-align: right;
+	color: var(--wr-muted);
+	white-space: nowrap;
+}
+
+/* ---------- Enquiry form ---------- */
+
+.wr-enquire {
+	background: var(--wr-paper);
+}
+
+.wr-enquire__cols {
+	gap: clamp(2rem, 6vw, 6rem);
+}
+
+.wr-enquire h2 {
+	margin-top: 0;
+}
+
+.wr-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem 1.75rem;
+}
+
+.wr-form > p {
+	margin: 0;
+}
+
+.wr-form__error,
+.wr-form__field--wide,
+.wr-form__consent,
+.wr-form > p:last-child {
+	grid-column: 1 / -1;
+}
+
+.wr-form__trap {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.wr-form__field label {
+	display: block;
+	margin-bottom: 0.45rem;
+	font-size: 0.9375rem;
+	font-weight: 500;
+}
+
+.wr-form__field label span {
+	font-weight: 400;
+	color: var(--wr-muted);
+}
+
+.wr-form input[type="text"],
+.wr-form input[type="email"],
+.wr-form input[type="tel"],
+.wr-form select,
+.wr-form textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.8rem 0.9rem;
+	font: inherit;
+	color: var(--wr-ink);
+	background: #fff;
+	border: 1px solid #bdbdbd;
+	border-radius: 0;
+	appearance: none;
+}
+
+.wr-form select {
+	padding-right: 2.5rem;
+	background-image: linear-gradient(45deg, transparent 50%, var(--wr-ink) 50%), linear-gradient(-45deg, transparent 50%, var(--wr-ink) 50%);
+	background-position: calc(100% - 1.25rem) 55%, calc(100% - 0.9rem) 55%;
+	background-size: 0.35rem 0.35rem;
+	background-repeat: no-repeat;
+}
+
+.wr-form textarea {
+	resize: vertical;
+	min-height: 7.5rem;
+}
+
+.wr-form input:focus,
+.wr-form select:focus,
+.wr-form textarea:focus {
+	border-color: var(--wr-ink);
+	outline: 2px solid var(--wr-door);
+	outline-offset: 0;
+}
+
+.wr-form__consent {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wr-muted);
+}
+
+.wr-form__consent input {
+	flex: none;
+	width: 1.1rem;
+	height: 1.1rem;
+	margin: 0.15rem 0 0;
+	accent-color: var(--wr-ink);
+}
+
+.wr-form__error {
+	padding: 0.9rem 1rem;
+	color: var(--wr-door);
+	border-left: 3px solid var(--wr-door);
+	background: #fdecea;
+}
+
+.wr-form__done {
+	padding: 2rem 0;
+	border-top: 1px solid var(--wr-ink);
+}
+
+.wr-form__done-title {
+	margin: 0 0 0.5rem;
+	font-size: 2rem;
+	font-weight: 800;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+	.wr-form {
+		grid-template-columns: 1fr;
+	}
+
+	.wr-form .wp-element-button {
+		width: 100%;
+	}
+}
+
+/* ---------- Footer ---------- */
+
+.wr-footer {
+	padding-top: clamp(3rem, 6vw, 5rem);
+	padding-bottom: clamp(2rem, 4vw, 3rem);
+	background: var(--wr-ink);
+	color: var(--wr-paper);
+	font-size: 0.9375rem;
+}
+
+.wr-footer a {
+	color: inherit;
+}
+
+.wr-footer a:hover {
+	color: var(--wr-sky);
+}
+
+.wr-footer__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+	gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+
+.wr-footer__name {
+	margin: 0;
+	font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+	font-weight: 800;
+	line-height: 0.95;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+}
+
+.wr-footer__credits {
+	margin: 0;
+}
+
+.wr-footer__credits div + div {
+	margin-top: 0.6rem;
+}
+
+.wr-footer__credits dt {
+	color: #9a9a9a;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.wr-footer__credits dd {
+	margin: 0;
+}
+
+.wr-footer__contact {
+	margin: 0;
+	line-height: 1.7;
+}
+
+.wr-footer__note {
+	grid-column: 1 / -1;
+	margin: 1rem 0 0;
+	padding-top: 1.5rem;
+	border-top: 1px solid #333;
+	color: #9a9a9a;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+@media (max-width: 781px) {
+	.wr-footer__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- Mobile call bar ---------- */
+
+.wr-callbar {
+	display: none;
+}
+
+@media (max-width: 781px) {
+	.wr-callbar {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 30;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		background: var(--wr-ink);
+		padding-bottom: env(safe-area-inset-bottom);
+	}
+
+	.wr-callbar a {
+		padding: 1rem;
+		color: var(--wr-paper);
+		font-weight: 500;
+		text-align: center;
+		text-decoration: none;
+	}
+
+	.wr-callbar a + a {
+		background: var(--wr-door);
+	}
+
+	body {
+		padding-bottom: 3.5rem;
+	}
+}

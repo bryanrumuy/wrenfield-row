@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 502" role="img" aria-labelledby="t d"><title id="t">Type A floor plans</title><desc id="d">Ground floor with kitchen and dining at the garden side and living room at the street side; first floor with three bedrooms and a bathroom.</desc><defs><marker id="arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#141414"/></marker></defs><text x="56" y="34" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:0.1em" fill="#5C5C5C">GROUND FLOOR</text>
+<rect x="56" y="56" width="248" height="360" fill="none" stroke="#141414" stroke-width="7"/>
+<path d="M56 220L304 220" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M224 220L224 416" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M224 304L304 304" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M96 220L192 220" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M224 336L224 372" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M232 304L256 304" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M232 416L256 416" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M224 336L224.0 370.0" stroke="#141414" stroke-width="1.4"/><path d="M190.0 336.0A34 34 0 0 1 224.0 370.0" fill="none" stroke="#141414" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="260" y="308" width="40" height="104" fill="none" stroke="#141414" stroke-width="1"/>
+<path d="M260 316.7H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 325.3H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 334.0H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 342.7H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 351.3H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 360.0H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 368.7H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 377.3H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 386.0H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 394.7H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M260 403.3H300" stroke="#141414" stroke-width="0.6"/>
+<path d="M280 404.00000000000006V324" stroke="#141414" stroke-width="0.9" marker-end="url(#arrow)"/>
+<path d="M88 56L272 56" stroke="#FFFFFF" stroke-width="5"/><path d="M88 56L272 56" stroke="#141414" stroke-width="1"/>
+<path d="M84 416L196 416" stroke="#FFFFFF" stroke-width="5"/><path d="M84 416L196 416" stroke="#141414" stroke-width="1"/>
+<text x="180" y="140" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12.5px" fill="#141414">Kitchen / dining</text>
+<text x="180" y="156" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:11px" fill="#5C5C5C">6.0 × 3.9 m</text>
+<text x="140" y="320" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12.5px" fill="#141414">Living room</text>
+<text x="140" y="336" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:11px" fill="#5C5C5C">4.1 × 4.8 m</text>
+<text x="264" y="264" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12.5px" fill="#141414">WC</text>
+<text x="180" y="446" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:0.12em" fill="#5C5C5C">STREET</text>
+<text x="180" y="50" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:0.12em" fill="#5C5C5C">GARDEN</text>
+<text x="388" y="34" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:0.1em" fill="#5C5C5C">FIRST FLOOR</text>
+<rect x="388" y="56" width="248" height="360" fill="none" stroke="#141414" stroke-width="7"/>
+<path d="M388 220L636 220" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M544 56L544 220" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M516 220L516 416" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M572 304L636 304" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M572 220L572 304" stroke="#141414" stroke-width="3.2" stroke-linecap="square"/>
+<path d="M520 220L540 220" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M548 220L568 220" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M572 240L572 272" stroke="#FFFFFF" stroke-width="9"/>
+<path d="M516 320L516 352" stroke="#FFFFFF" stroke-width="9"/>
+<rect x="592" y="308" width="40" height="104" fill="none" stroke="#141414" stroke-width="1"/>
+<path d="M592 316.7H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 325.3H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 334.0H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 342.7H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 351.3H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 360.0H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 368.7H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 377.3H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 386.0H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 394.7H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M592 403.3H632" stroke="#141414" stroke-width="0.6"/>
+<path d="M612 404.00000000000006V324" stroke="#141414" stroke-width="0.9" marker-end="url(#arrow)"/>
+<path d="M412 56L516 56" stroke="#FFFFFF" stroke-width="5"/><path d="M412 56L516 56" stroke="#141414" stroke-width="1"/>
+<path d="M564 56L616 56" stroke="#FFFFFF" stroke-width="5"/><path d="M564 56L616 56" stroke="#141414" stroke-width="1"/>
+<path d="M408 416L496 416" stroke="#FFFFFF" stroke-width="5"/><path d="M408 416L496 416" stroke="#141414" stroke-width="1"/>
+<path d="M540 416L584 416" stroke="#FFFFFF" stroke-width="5"/><path d="M540 416L584 416" stroke="#141414" stroke-width="1"/>
+<text x="466" y="136" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12.5px" fill="#141414">Bedroom 1</text>
+<text x="466" y="152" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:11px" fill="#5C5C5C">3.8 × 4.0 m</text>
+<text x="590" y="136" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12.5px" fill="#141414">Bedroom 3</text>
+<text x="590" y="152" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:11px" fill="#5C5C5C">2.2 × 4.0 m</text>
+<text x="452" y="320" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12.5px" fill="#141414">Bedroom 2</text>
+<text x="452" y="336" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:11px" fill="#5C5C5C">3.1 × 4.8 m</text>
+<text x="604" y="266" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:12.5px" fill="#141414">Bath</text>
+<text x="512" y="446" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:0.12em" fill="#5C5C5C">STREET</text>
+<text x="512" y="50" text-anchor="middle" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:10.5px;letter-spacing:0.12em" fill="#5C5C5C">GARDEN</text>
+<g transform="translate(56 480)" style="font-family:Archivo,Helvetica,Arial,sans-serif;font-size:11px" fill="#5C5C5C"><path d="M0 0H80M0 -4V4M40 -4V4M80 -4V4" stroke="#5C5C5C" stroke-width="1"/><text x="90" y="4">2 m</text></g></svg>

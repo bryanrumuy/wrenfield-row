@@ -1,0 +1,21 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Wrenfield Row",
+		"description": "Block theme for a fictional development of eight terraced houses in Bristol.",
+		"author": "bryanrumuy"
+	},
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.2", "wp": "latest" },
+	"steps": [
+		{ "step": "login", "username": "admin", "password": "password" },
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/bryanrumuy/wrenfield-row/main/dist/wrenfield.zip"
+			},
+			"options": { "activate": true }
+		}
+	]
+}
