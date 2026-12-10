@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Hero with street elevation
+ * Title: Hero with the terrace
  * Slug: wrenfield/hero
  * Categories: wrenfield
  * Inserter: true
@@ -24,7 +24,7 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:image {"align":"wide","sizeSlug":"full","linkDestination":"none","className":"wr-drawing wr-hero__elevation"} -->
-<figure class="wp-block-image alignwide size-full wr-drawing wr-hero__elevation"><img src="<?php echo wrenfield_drawing( 'street-elevation' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>" alt="Line drawing of the street elevation: eight two-storey brick houses under one slate roof, numbered 1 to 8, each front door painted a different colour."/><figcaption class="wp-element-caption">Front elevation by Ashby Lowe Architects. Completion planned for spring 2027.</figcaption></figure>
+<!-- wp:image {"align":"wide","sizeSlug":"full","linkDestination":"none","className":"wr-photo wr-hero__photo"} -->
+<figure class="wp-block-image alignwide size-full wr-photo wr-hero__photo"><img src="<?php echo wrenfield_image( 'terrace' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>" alt="The finished terrace seen from across the street: eight two-storey brick houses under one slate roof, each front door painted a different colour, with small front gardens behind low brick walls."/><figcaption class="wp-element-caption">CGI of the finished terrace, for illustration. Completion planned for spring 2027.</figcaption></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->

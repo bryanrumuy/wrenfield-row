@@ -14,7 +14,8 @@ A WordPress block theme for a fictional property development: eight terraced hou
   - The form uses a nonce, a honeypot field and a per-IP rate limit (3 enquiries every 10 minutes).
   - All input is validated and sanitised on the server.
   - The home picker leaves out houses that are already sold.
-- **Drawings generated in code.** The street elevation and the two floor plans are SVGs created by `tools/draw.mjs`. They stay sharp at any size and weigh a few kilobytes.
+- **Show home and street photos.** The hero shows the finished terrace, and an "Inside No. 4" section lays out the kitchen, main bedroom and garden in an editorial grid built from core Image blocks. Each photo carries the room size from the plans. The images are AI-generated CGI and are captioned as illustrative, as a developer would before the houses are built.
+- **Drawings generated in code.** The two floor plans are SVGs created by `tools/draw.mjs`. They stay sharp at any size and weigh a few kilobytes.
 - **Self-hosted font.** Archivo, a variable font with adjustable weight and width, is served from the theme. No requests go to Google Fonts.
 
 ## Run it locally

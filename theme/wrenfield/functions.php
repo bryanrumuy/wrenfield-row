@@ -77,3 +77,12 @@ add_filter(
 function wrenfield_drawing( string $name ): string {
 	return esc_url( get_theme_file_uri( 'assets/drawings/' . sanitize_file_name( $name ) . '.svg' ) );
 }
+
+/**
+ * Return the URL of a JPEG image shipped with the theme.
+ *
+ * @param string $name File name inside assets/images, without extension.
+ */
+function wrenfield_image( string $name ): string {
+	return esc_url( get_theme_file_uri( 'assets/images/' . sanitize_file_name( $name ) . '.jpg' ) );
+}

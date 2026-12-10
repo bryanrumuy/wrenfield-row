@@ -161,6 +161,27 @@ dd {
 	text-align: left;
 }
 
+/* ---------- Photographs ---------- */
+
+.wp-block-image.wr-photo {
+	margin: 0;
+}
+
+.wr-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+	background-color: var(--wr-line);
+}
+
+.wr-photo figcaption {
+	margin: 0.85rem 0 0;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wr-muted);
+	text-align: left;
+}
+
 /* ---------- Hero ---------- */
 
 .wr-hero {
@@ -203,8 +224,12 @@ dd {
 	margin-top: 0.25rem;
 }
 
-.wr-hero__elevation {
+.wr-photo.wr-hero__photo {
 	margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.wr-hero__photo img {
+	aspect-ratio: 1493 / 640;
 }
 
 @media (max-width: 781px) {
@@ -219,16 +244,9 @@ dd {
 		text-align: left;
 	}
 
-	/* Keep the elevation legible on phones: let it bleed and scroll sideways. */
-	.wr-hero__elevation {
-		overflow-x: auto;
-		margin-right: calc(-1 * var(--wp--style--root--padding-right));
-		padding-right: var(--wp--style--root--padding-right);
-	}
-
-	.wr-hero .wr-hero__elevation img {
-		width: 640px;
-		max-width: none;
+	/* On a phone the whole terrace is too small to read: show the middle houses. */
+	.wr-hero__photo img {
+		aspect-ratio: 4 / 3;
 	}
 }
 
@@ -803,6 +821,68 @@ dd {
 	}
 }
 
+/* ---------- Show home ---------- */
+
+/* Kitchen large on the left, bedroom and garden stacked on the right.
+   At 2:1 overall, every cell works out close to 4:3. */
+.wr-showhome__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(0.75rem, 1.4vw, 1.25rem);
+	aspect-ratio: 2 / 1;
+}
+
+.wr-showhome__grid > .wr-photo {
+	position: relative;
+	min-height: 0;
+	margin: 0;
+	overflow: hidden;
+}
+
+.wr-showhome__grid > .wr-photo:first-child {
+	grid-row: 1 / span 2;
+}
+
+.wr-showhome__grid .wr-photo img {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+}
+
+/* Room labels sit on the photo, like a tag on a show-home door. */
+.wr-showhome__grid .wr-photo figcaption {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	margin: 0;
+	padding: 0.45rem 0.75rem;
+	background: var(--wr-paper);
+	color: var(--wr-ink);
+	font-size: 0.8125rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.wr-photo-note {
+	margin-top: 1rem;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wr-muted);
+}
+
+@media (max-width: 781px) {
+	.wr-showhome__grid {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		aspect-ratio: auto;
+	}
+
+	.wr-showhome__grid > .wr-photo,
+	.wr-showhome__grid > .wr-photo:first-child {
+		grid-row: auto;
+		aspect-ratio: 4 / 3;
+	}
+}
+
 /* ---------- The street ---------- */
 
 .wr-place__cols {
@@ -811,6 +891,21 @@ dd {
 
 .wr-place h2 {
 	margin-top: 0;
+}
+
+.wr-photo.wr-place__photo {
+	margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.wr-place__photo img {
+	aspect-ratio: 21 / 9;
+	object-position: 50% 70%;
+}
+
+@media (max-width: 781px) {
+	.wr-place__photo img {
+		aspect-ratio: 3 / 2;
+	}
 }
 
 .wr-place p:not(.has-lead-font-size) {

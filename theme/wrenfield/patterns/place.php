@@ -40,5 +40,9 @@
 </table>
 <!-- /wp:html --></div>
 <!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:columns -->
+
+<!-- wp:image {"align":"wide","sizeSlug":"full","linkDestination":"none","className":"wr-photo wr-place__photo"} -->
+<figure class="wp-block-image alignwide size-full wr-photo wr-place__photo"><img src="<?php echo wrenfield_image( 'gloucester-road' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>" alt="Gloucester Road: a row of independent shops in Victorian brick buildings, a greengrocer with crates of vegetables outside and a café with tables on the pavement."/><figcaption class="wp-element-caption">Gloucester Road, three minutes from the front door. Illustrative image.</figcaption></figure>
+<!-- /wp:image --></div>
 <!-- /wp:group -->
