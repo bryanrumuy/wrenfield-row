@@ -44,6 +44,20 @@ h3,
 	font-stretch: 125%;
 }
 
+/* Even out ragged line ends: balanced headings and lead text, no single-word last lines in paragraphs. */
+h1,
+h2,
+h3,
+.wr-intro__lead,
+.has-lead-font-size {
+	text-wrap: balance;
+}
+
+p,
+dd {
+	text-wrap: pretty;
+}
+
 :focus-visible {
 	outline: 2px solid var(--wr-door);
 	outline-offset: 3px;
