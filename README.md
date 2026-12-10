@@ -8,7 +8,7 @@ A WordPress block theme for a fictional property development: eight terraced hou
 ## What is in the theme
 
 - **Built for the Site Editor.** The theme uses `theme.json` v3, templates, template parts and patterns, so every section can be edited and rearranged in the block editor. No page builder is needed.
-- **Homes as a custom post type.** Each house has a number, type, bedrooms, floor area, garden, price and status. The `[wrenfield_schedule]` shortcode builds the price table from these records, so the sales team updates availability in the admin rather than editing the page. Sold prices are struck through, and on phones the table turns into one card per home.
+- **Homes as a custom post type.** Each house has a number, type, bedrooms, floor area, garden, price and status. The `[wrenfield_schedule]` shortcode builds the price table from these records, so the sales team updates availability in the admin rather than editing the page. A key plan above the table draws the terrace with each front door in its own colour, and hovering a row highlights its house (pure CSS, no JavaScript). Each unsold home has an Enquire link that pre-selects it in the form. Sold prices are struck through, and on phones the table turns into one card per home.
 - **Enquiry form.**
   - Enquiries are saved as private posts and emailed to the site admin.
   - The form uses a nonce, a honeypot field and a per-IP rate limit (3 enquiries every 10 minutes).

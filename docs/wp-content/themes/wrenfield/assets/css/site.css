@@ -294,52 +294,268 @@ h3,
 
 /* ---------- Schedule of homes ---------- */
 
+.wr-schedule {
+	--wr-hl-bg: transparent;
+}
+
+/* Key plan: the terrace as a row of houses under one roof line. */
+.wr-key {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	height: clamp(5rem, 9vw, 8rem);
+	border-top: 7px solid var(--wr-ink);
+	border-bottom: 2px solid var(--wr-ink);
+}
+
+.wr-key__house {
+	--wr-hl-bg: var(--wr-sky);
+	position: relative;
+	flex: 200 1 0;
+	min-width: 0;
+	border-left: 1.5px solid var(--wr-ink);
+	background-color: var(--wr-paper);
+	transition: background-color 0.18s ease;
+}
+
+.wr-key__house:last-child {
+	border-right: 1.5px solid var(--wr-ink);
+}
+
+.wr-key__house.is-type-b {
+	flex-grow: 170;
+}
+
+/* House numbers sit under the drawing, like labels on a plan. */
+.wr-key__no {
+	position: absolute;
+	top: calc(100% + 0.55rem);
+	right: 0;
+	left: 0;
+	text-align: center;
+	font-size: 0.875rem;
+	font-stretch: 62%;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.wr-key__door,
+.wr-key__window {
+	position: absolute;
+	border: 1.5px solid var(--wr-ink);
+}
+
+.wr-key__door {
+	bottom: 0;
+	left: 18%;
+	width: 13%;
+	min-width: 7px;
+	height: 50%;
+	border-bottom: 0;
+	background: var(--door);
+}
+
+.wr-key__window {
+	right: 16%;
+	bottom: 14%;
+	width: 36%;
+	height: 28%;
+	background: var(--wr-paper);
+}
+
+/* First-floor windows: one over the door, one over the front window. */
+.wr-key__house::before,
+.wr-key__house::after {
+	content: "";
+	position: absolute;
+	top: 13%;
+	height: 19%;
+	border: 1.5px solid var(--wr-ink);
+	background: var(--wr-paper);
+}
+
+.wr-key__house::before {
+	left: 16%;
+	width: 17%;
+}
+
+.wr-key__house::after {
+	right: 22%;
+	width: 24%;
+}
+
+.wr-key__house.is-mirrored::before {
+	right: 16%;
+	left: auto;
+}
+
+.wr-key__house.is-mirrored::after {
+	right: auto;
+	left: 22%;
+}
+
+.wr-key__house.is-mirrored .wr-key__door {
+	right: 18%;
+	left: auto;
+}
+
+.wr-key__house.is-mirrored .wr-key__window {
+	right: auto;
+	left: 16%;
+}
+
+.wr-key__house.is-reserved,
+.wr-schedule__legend .is-reserved::before {
+	background-image: radial-gradient(rgb(20 20 20 / 0.45) 0.9px, transparent 1.1px);
+	background-size: 6px 6px;
+}
+
+.wr-key__house.is-sold,
+.wr-schedule__legend .is-sold::before {
+	background-image: repeating-linear-gradient(135deg, rgb(20 20 20 / 0.35) 0 1px, transparent 1px 6px);
+}
+
+.wr-key__house.is-sold .wr-key__door {
+	filter: grayscale(1);
+	opacity: 0.45;
+}
+
+.wr-schedule__bar {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.75rem 2rem;
+	margin: 2.75rem 0 clamp(2rem, 4vw, 3rem);
+}
+
 .wr-schedule__summary {
-	margin: 0 0 1rem;
+	margin: 0;
+	color: var(--wr-muted);
+}
+
+.wr-schedule__summary strong {
+	margin-right: 0.15em;
+	color: var(--wr-ink);
+	font-size: 1.75rem;
+	font-stretch: 62%;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.wr-schedule__legend {
+	display: flex;
+	gap: 1.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 	font-size: var(--wp--preset--font-size--small);
 	color: var(--wr-muted);
 }
 
+.wr-schedule__legend li::before {
+	content: "";
+	display: inline-block;
+	width: 0.8rem;
+	height: 0.8rem;
+	margin-right: 0.5rem;
+	vertical-align: -0.1rem;
+	border: 1.5px solid var(--wr-ink);
+	background-color: var(--wr-paper);
+}
+
+/* Table */
 .wr-schedule__table {
 	width: 100%;
 	border-collapse: collapse;
 	font-variant-numeric: tabular-nums;
 }
 
-.wr-schedule__table th {
-	padding: 0 1rem 0.75rem 0;
-	font-size: var(--wp--preset--font-size--small);
+.wr-schedule__table thead th {
+	padding: 0 1.5rem 0.85rem 0;
+	font-size: 0.75rem;
 	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 	color: var(--wr-muted);
 	text-align: left;
-	border-bottom: 1px solid var(--wr-ink);
+	border-bottom: 2px solid var(--wr-ink);
 }
 
-.wr-schedule__table td {
-	padding: 1.1rem 1rem 1.1rem 0;
+.wr-schedule__row {
+	--wr-hl-bg: #eef4f9;
+	transition: background-color 0.18s ease;
+}
+
+.wr-schedule__row > * {
+	padding: 1.4rem 1.5rem 1.4rem 0;
 	border-bottom: 1px solid var(--wr-line);
-	vertical-align: baseline;
+	vertical-align: middle;
+	text-align: left;
 }
 
-.wr-schedule__table th:last-child,
-.wr-schedule__table td:last-child {
+.wr-schedule__table thead th:last-child,
+.wr-schedule__row > :last-child {
 	padding-right: 0;
 	text-align: right;
 }
 
 .wr-schedule__no {
-	width: 4.5rem;
-	font-size: 2.25rem;
+	width: 6rem;
+	padding-left: 0.75rem;
+	font-size: 2.75rem;
 	font-stretch: 62%;
 	font-weight: 700;
 	line-height: 1;
+	white-space: nowrap;
 }
 
-.wr-schedule__row:hover td {
-	background: #f5f5f5;
+.wr-schedule__swatch {
+	display: inline-block;
+	width: 0.7rem;
+	height: 1.35rem;
+	margin-right: 0.9rem;
+	vertical-align: 0.2rem;
+	border: 1.5px solid var(--wr-ink);
+	border-bottom-width: 0;
+	background: var(--door);
+}
+
+.wr-schedule__home a {
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.wr-schedule__home a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.wr-schedule__home span,
+.wr-schedule__area span {
+	display: block;
+	margin-top: 0.2rem;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wr-muted);
+}
+
+.wr-schedule__area {
+	font-weight: 500;
+}
+
+.wr-schedule__price {
+	font-size: 1.3rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+}
+
+.wr-schedule__price s {
+	text-decoration-thickness: 1.5px;
 }
 
 .wr-schedule__status {
+	font-size: 0.9375rem;
 	font-weight: 500;
 }
 
@@ -351,17 +567,66 @@ h3,
 	color: var(--wr-door);
 }
 
-.is-sold td {
+.wr-schedule__enquire {
+	display: inline-block;
+	padding-bottom: 0.15rem;
+	color: var(--wr-muted);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	text-decoration: none;
+	border-bottom: 1.5px solid currentColor;
+	transition: color 0.18s ease;
+}
+
+.wr-schedule__enquire::after {
+	content: "\2192";
+	display: inline-block;
+	margin-left: 0.4em;
+	transition: transform 0.18s ease;
+}
+
+.wr-schedule__row:hover .wr-schedule__enquire,
+.wr-schedule__enquire:focus-visible {
+	color: var(--wr-ink);
+}
+
+.wr-schedule__row:hover .wr-schedule__enquire::after {
+	transform: translateX(3px);
+}
+
+.wr-schedule__row.is-sold > * {
 	color: var(--wr-muted);
 }
 
-.wr-schedule__struck {
-	text-decoration: line-through;
-	text-decoration-thickness: 1px;
+.wr-schedule__row.is-sold .wr-schedule__home a {
+	color: inherit;
+}
+
+.wr-schedule__row.is-sold .wr-schedule__swatch {
+	filter: grayscale(1);
+	opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wr-key__house,
+	.wr-schedule__row,
+	.wr-schedule__enquire,
+	.wr-schedule__enquire::after {
+		transition: none;
+	}
 }
 
 @media (max-width: 781px) {
-	/* Each home becomes a three-row card: price and status, type and bedrooms, area and garden. */
+	/* Each home becomes a card: price and status, home and area, garden and enquire. */
+	.wr-key {
+		height: 4.5rem;
+		border-top-width: 5px;
+	}
+
+	.wr-key__no {
+		font-size: 0.75rem;
+	}
+
 	.wr-schedule__table thead {
 		position: absolute;
 		width: 1px;
@@ -377,59 +642,57 @@ h3,
 
 	.wr-schedule__row {
 		display: grid;
-		grid-template-columns: 2.5rem minmax(0, 1.35fr) minmax(0, 1fr);
-		gap: 0.75rem 1rem;
+		grid-template-columns: 3.25rem minmax(0, 1.3fr) minmax(0, 1fr);
+		gap: 0.85rem 1rem;
 		padding: 1.25rem 0;
 		border-bottom: 1px solid var(--wr-line);
 	}
 
-	.wr-schedule__table td,
-	.wr-schedule__table td:last-child {
+	.wr-schedule__row > *,
+	.wr-schedule__row > :last-child {
 		display: block;
 		padding: 0;
 		border: 0;
 		text-align: left;
 	}
 
-	.wr-schedule__table td::before {
+	.wr-schedule__row > td[data-label]::before {
 		content: attr(data-label);
 		display: block;
+		margin-bottom: 0.15rem;
 		color: var(--wr-muted);
-		font-size: var(--wp--preset--font-size--small);
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 	}
 
-	.wr-schedule__table td.wr-schedule__no {
-		grid-column: 1;
-		grid-row: 1 / span 3;
-		width: auto;
-		font-size: 2.5rem;
-	}
-
-	.wr-schedule__table td.wr-schedule__price {
-		grid-column: 2;
-		grid-row: 1;
-		font-size: 1.25rem;
-	}
-
-	.wr-schedule__table td.wr-schedule__status {
-		grid-column: 3;
-		grid-row: 1;
-		align-self: end;
-	}
-
-	.wr-schedule__table td.wr-schedule__no::before,
-	.wr-schedule__table td.wr-schedule__price::before,
-	.wr-schedule__table td.wr-schedule__status::before {
+	.wr-schedule__row > td.wr-schedule__price::before,
+	.wr-schedule__row > td.wr-schedule__status::before {
 		content: none;
 	}
 
-	.wr-schedule__row td:nth-child(2) { grid-area: 2 / 2; }
-	.wr-schedule__row td:nth-child(3) { grid-area: 2 / 3; }
-	.wr-schedule__row td:nth-child(4) { grid-area: 3 / 2; }
-	.wr-schedule__row td:nth-child(5) { grid-area: 3 / 3; }
+	.wr-schedule__no {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		width: auto;
+		padding-left: 0;
+		font-size: 2.5rem;
+	}
 
-	.wr-schedule__row:hover td {
-		background: none;
+	.wr-schedule__swatch {
+		display: block;
+		margin: 0 0 0.5rem;
+	}
+
+	.wr-schedule__price { grid-area: 1 / 2; }
+	.wr-schedule__status { grid-area: 1 / 3; align-self: center; }
+	.wr-schedule__home { grid-area: 2 / 2; }
+	.wr-schedule__area { grid-area: 2 / 3; }
+	.wr-schedule__garden { grid-area: 3 / 2; }
+	.wr-schedule__action { grid-area: 3 / 3; align-self: end; }
+
+	.wr-schedule__legend {
+		gap: 1rem;
 	}
 }
 

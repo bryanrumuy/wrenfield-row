@@ -187,52 +187,163 @@ function wrenfield_get_homes(): array {
 }
 
 /**
- * [wrenfield_schedule] — the schedule of homes with live status.
+ * Front door colours, one per house, matching tools/draw.mjs (DOORS).
+ */
+const WRENFIELD_DOOR_COLOURS = array( '#E0452B', '#2F6B3F', '#7FA9CC', '#E9B730', '#141414', '#E0452B', '#7FA9CC', '#2F6B3F' );
+
+/**
+ * Door colour for a house number, repeating the palette past No. 8.
+ *
+ * @param int $number House number.
+ */
+function wrenfield_door_colour( int $number ): string {
+	return WRENFIELD_DOOR_COLOURS[ ( max( 1, $number ) - 1 ) % count( WRENFIELD_DOOR_COLOURS ) ];
+}
+
+/**
+ * Normalised values for one home, ready for output.
+ *
+ * @param array<string, mixed> $home Home from wrenfield_get_homes().
+ * @return array<string, mixed>
+ */
+function wrenfield_schedule_home( array $home ): array {
+	$number = absint( $home['number'] );
+	$area   = absint( $home['area'] );
+
+	return array(
+		'number'   => $number,
+		'type'     => 'B' === $home['type'] ? 'B' : 'A',
+		'beds'     => absint( $home['beds'] ),
+		'area'     => $area,
+		'sqft'     => number_format( round( $area * 10.7639 ) ),
+		'garden'   => absint( $home['garden'] ),
+		'price'    => wrenfield_format_price( absint( $home['price'] ) ),
+		'status'   => array_key_exists( $home['status'], WRENFIELD_STATUSES ) ? $home['status'] : 'available',
+		'door'     => wrenfield_door_colour( $number ),
+		'mirrored' => 0 === $number % 2,
+	);
+}
+
+/**
+ * Key plan: the terrace drawn as a row of houses, each with its own door colour.
+ * Decorative only; the table below carries the same information.
+ *
+ * @param array<int, array<string, mixed>> $homes Normalised homes.
+ */
+function wrenfield_schedule_key( array $homes ): string {
+	$houses = '';
+	foreach ( $homes as $home ) {
+		$houses .= sprintf(
+			'<li class="wr-key__house is-%1$s is-type-%2$s%3$s" data-no="%4$d" style="--door:%5$s"><span class="wr-key__no">%4$d</span><span class="wr-key__door"></span><span class="wr-key__window"></span></li>',
+			esc_attr( $home['status'] ),
+			esc_attr( strtolower( $home['type'] ) ),
+			$home['mirrored'] ? ' is-mirrored' : '',
+			$home['number'],
+			esc_attr( $home['door'] )
+		);
+	}
+
+	return '<ol class="wr-key" aria-hidden="true">' . $houses . '</ol>';
+}
+
+/**
+ * One row of the schedule table.
+ *
+ * @param array<string, mixed> $home Normalised home.
+ */
+function wrenfield_schedule_row( array $home ): string {
+	$sold   = 'sold' === $home['status'];
+	$price  = $sold ? '<s>' . esc_html( $home['price'] ) . '</s>' : esc_html( $home['price'] );
+	$action = $sold ? '' : sprintf(
+		'<a class="wr-schedule__enquire" href="%1$s">Enquire<span class="screen-reader-text"> about No. %2$d</span></a>',
+		esc_url( '?home=' . $home['number'] . '#enquire' ),
+		$home['number']
+	);
+
+	return sprintf(
+		'<tr class="wr-schedule__row is-%1$s" data-no="%2$d" style="--door:%3$s">
+			<th class="wr-schedule__no" scope="row"><span class="wr-schedule__swatch"></span>%2$d</th>
+			<td class="wr-schedule__home" data-label="Home"><a href="#plans">Type %4$s</a><span>%5$d bedrooms</span></td>
+			<td class="wr-schedule__area" data-label="Floor area">%6$d m²<span>%7$s sq ft</span></td>
+			<td class="wr-schedule__garden" data-label="Garden">%8$d m</td>
+			<td class="wr-schedule__price" data-label="Price">%9$s</td>
+			<td class="wr-schedule__status" data-label="Status">%10$s</td>
+			<td class="wr-schedule__action">%11$s</td>
+		</tr>',
+		esc_attr( $home['status'] ),
+		$home['number'],
+		esc_attr( $home['door'] ),
+		esc_html( $home['type'] ),
+		$home['beds'],
+		$home['area'],
+		esc_html( $home['sqft'] ),
+		$home['garden'],
+		$price,
+		esc_html( WRENFIELD_STATUSES[ $home['status'] ] ),
+		$action
+	);
+}
+
+/**
+ * Pairs each table row with its house in the key plan: hovering or focusing
+ * either one highlights both. Pure CSS (:has), one selector per house number.
+ *
+ * @param array<int, array<string, mixed>> $homes Normalised homes.
+ */
+function wrenfield_schedule_highlight_css( array $homes ): string {
+	$selectors = array_map(
+		static fn( $home ) => sprintf(
+			'.wr-schedule:has([data-no="%1$d"]:hover,[data-no="%1$d"]:focus-within) [data-no="%1$d"]',
+			$home['number']
+		),
+		$homes
+	);
+
+	return '<style>' . implode( ',', $selectors ) . '{background-color:var(--wr-hl-bg)}</style>';
+}
+
+/**
+ * [wrenfield_schedule]: key plan plus the schedule of homes with live status.
  */
 add_shortcode(
 	'wrenfield_schedule',
 	static function (): string {
-		$homes = wrenfield_get_homes();
+		$homes = array_map( 'wrenfield_schedule_home', wrenfield_get_homes() );
 		if ( ! $homes ) {
 			return '<p class="wr-schedule__empty">The schedule of homes will be published soon.</p>';
 		}
 
 		$left = count( array_filter( $homes, static fn( $h ) => 'available' === $h['status'] ) );
+		$rows = implode( '', array_map( 'wrenfield_schedule_row', $homes ) );
 
 		ob_start();
 		?>
 		<div class="wr-schedule">
-			<p class="wr-schedule__summary"><?php echo esc_html( sprintf( '%d of %d homes still available', $left, count( $homes ) ) ); ?></p>
+			<?php echo wrenfield_schedule_highlight_css( $homes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from integers. ?>
+			<?php echo wrenfield_schedule_key( $homes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped while building. ?>
+			<div class="wr-schedule__bar">
+				<p class="wr-schedule__summary"><strong><?php echo esc_html( (string) $left ); ?></strong> of <?php echo esc_html( (string) count( $homes ) ); ?> homes still available</p>
+				<ul class="wr-schedule__legend" aria-hidden="true">
+					<li class="is-available">Available</li>
+					<li class="is-reserved">Reserved</li>
+					<li class="is-sold">Sold</li>
+				</ul>
+			</div>
 			<table class="wr-schedule__table">
+				<caption class="screen-reader-text">Schedule of homes with prices and availability</caption>
 				<thead>
 					<tr>
 						<th scope="col">No.</th>
-						<th scope="col">Type</th>
-						<th scope="col">Bedrooms</th>
+						<th scope="col">Home</th>
 						<th scope="col">Floor area</th>
 						<th scope="col">Garden</th>
 						<th scope="col">Price</th>
 						<th scope="col">Status</th>
+						<th scope="col"><span class="screen-reader-text">Enquire</span></th>
 					</tr>
 				</thead>
 				<tbody>
-				<?php foreach ( $homes as $home ) : ?>
-					<?php
-					$status = array_key_exists( $home['status'], WRENFIELD_STATUSES ) ? $home['status'] : 'available';
-					$area   = (int) $home['area'];
-					?>
-					<tr class="wr-schedule__row is-<?php echo esc_attr( $status ); ?>">
-						<td class="wr-schedule__no" data-label="No."><?php echo esc_html( $home['number'] ); ?></td>
-						<td data-label="Type"><?php echo esc_html( 'Type ' . $home['type'] ); ?></td>
-						<td data-label="Bedrooms"><?php echo esc_html( $home['beds'] ); ?></td>
-						<td data-label="Floor area"><?php echo esc_html( sprintf( '%d m² · %s sq ft', $area, number_format( round( $area * 10.7639 ) ) ) ); ?></td>
-						<td data-label="Garden"><?php echo esc_html( $home['garden'] . ' m' ); ?></td>
-						<td class="wr-schedule__price" data-label="Price">
-							<?php echo 'sold' === $status ? '<span class="wr-schedule__struck">' . esc_html( wrenfield_format_price( (int) $home['price'] ) ) . '</span>' : esc_html( wrenfield_format_price( (int) $home['price'] ) ); ?>
-						</td>
-						<td class="wr-schedule__status" data-label="Status"><?php echo esc_html( WRENFIELD_STATUSES[ $status ] ); ?></td>
-					</tr>
-				<?php endforeach; ?>
+					<?php echo $rows; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in wrenfield_schedule_row(). ?>
 				</tbody>
 			</table>
 		</div>

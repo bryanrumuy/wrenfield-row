@@ -63,6 +63,8 @@ add_shortcode(
 		}
 
 		$homes = array_filter( wrenfield_get_homes(), static fn( $h ) => 'sold' !== $h['status'] );
+		// Pre-select the house when the visitor came from its "Enquire" link in the schedule.
+		$chosen = isset( $_GET['home'] ) ? absint( wp_unslash( $_GET['home'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		ob_start();
 		?>
@@ -92,7 +94,7 @@ add_shortcode(
 				<select id="wr-home" name="wr_home">
 					<option value="">Not sure yet</option>
 					<?php foreach ( $homes as $home ) : ?>
-						<option value="<?php echo esc_attr( $home['number'] ); ?>"><?php echo esc_html( sprintf( 'No. %s, %s bedrooms, %s', $home['number'], $home['beds'], wrenfield_format_price( (int) $home['price'] ) ) ); ?></option>
+						<option value="<?php echo esc_attr( $home['number'] ); ?>"<?php selected( $chosen, absint( $home['number'] ) ); ?>><?php echo esc_html( sprintf( 'No. %s, %s bedrooms, %s', $home['number'], $home['beds'], wrenfield_format_price( (int) $home['price'] ) ) ); ?></option>
 					<?php endforeach; ?>
 				</select>
 			</p>
